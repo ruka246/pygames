@@ -118,14 +118,20 @@ def main():
     image2 = pygame.transform.scale(image2, (50, 50))  # 画像を 50x50 にリサイズします。
     frames = [image1, image2]  # アニメーション用のフレームリスト
 
+    pop_sound = (os.path.join(BASE_DIR,"Pop.wav"))
     cats = pygame.sprite.Group()
+    redcats = pygame.sprite.Group()
+    whitecats = pygame.sprite.Group()
 
+    
     for _ in range(5):  # プレイヤーを複数作る
         cat = WhiteCat(frames)  # WhiteCat オブジェクトを作成
         cats.add(cat)
+        whitecats.add(cat)
     for _ in range(5):  # プレイヤーを複数作る
         cat = RedCat(frames)  # RedCat オブジェクトを作成
         cats.add(cat)
+        redcats.add(cat)
 
 # ------------------ メインループ準備 ------------------
 # フレームレート制御用の Clock を作ります。
@@ -151,6 +157,9 @@ def main():
     # これを使うとキーを押し続けたときに連続して移動できます。
         keys = pygame.key.get_pressed()
         cats.update(keys)
+    hits = pygame.sprite.groupcollide(whitecats,redcats,False,True)
+    if hits:
+        pygame.mixer.Sound(pop_sound).play()
 
     # ------------------ 描画処理 ------------------
         screen.fill((255, 255, 255))  # 背景を白で消す
