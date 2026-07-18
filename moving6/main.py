@@ -35,7 +35,7 @@ player_color = (0, 128, 255)  # 水色っぽい色
 clock = pygame.time.Clock()
 # ゲームを続けるかどうかのフラグ
 running = True
-
+is_dragging = False
 # ------------------ メインループ ------------------
 while running:
     # ここで毎フレームの上限 FPS を設定します（60 FPS に制限）。
@@ -51,8 +51,19 @@ while running:
             running = False
 
     # ------------------ マウス入力 ------------------
+    if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+        if player_rect.collidepoint(event.pos):
+            is_dragging = True
+            mouse_x,mouse_y = event.pos
+            offset_x,offset_y = player_rect.x - mouse_x,player_rect.y - mouse_y
+    elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+
+        is_dragging = False
     # ------------------ 描画処理 ------------------
     screen.fill((0, 0, 0))  # 背景を黒で消す
+    if is_dragging:
+        mouse_x,mouse_y = pygame.mouse.get_pos()
+        player_rect.x,player_rect.y = mouse_x + offset_x,mouse_y + offset_y
     pygame.draw.rect(screen, player_color, player_rect) # プレイヤー（四角形）を描画します。引数は (画面, 色, 矩形)
     pygame.display.flip()   # 変更内容を画面に反映します（ダブルバッファの入れ替え）
 
